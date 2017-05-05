@@ -1,4 +1,27 @@
 # Software Discription
 
-### Flow Diagram for Danger Noole ™
+### Scroll Text:
+ This is code for being able to scroll on the RGB LED matrix. It utilizes pointers to refer to the character arrays, so that they can then be scrolled across the LED Matrix.
+```#define F2(progmem_ptr) (const __FlashStringHelper *)progmem_ptr
+const char str[] PROGMEM = "DANGER NOODLE!! Place Controller On Table!";
+int    textX = matrix.width(),
+       textMin = sizeof(str) * -12,
+       hue = 0;
+#define F2(progmem_ptr) (const __FlashStringHelper *)progmem_ptr
+const char str_1[] PROGMEM = "DANGER NOODLE!! GAME OVER!!";
+int    textX_1 = matrix.width();
+````
+
+### Draw Apple:
+This method just "draws" the colors of the snake as well as updated the length of the snake.
+```void drawSnake() {
+  for (int i = 0; i < len; i++) {  // This is just adding color/drawing the snake.
+    matrix.drawPixel(snake[i][0], snake[i][1], matrix.Color333(0 , 255, 255));
+    matrix.drawPixel(snake[len-1][0], snake[len-1][1], matrix.Color333(255, 0, 0));
+  } 
+}
+````
+
+
+### Flow Diagram for Danger Noole™
 ![Flow Diagram](https://github.com/parthbarca08/ECE_387_MIDTERM/blob/master/Flow_diagram.JPG?raw=true)
