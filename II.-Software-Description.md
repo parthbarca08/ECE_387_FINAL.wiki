@@ -39,6 +39,30 @@ This method draws the random danger apples whixh are represented as 4 random col
 }
 ````
 
+### Draw Score:
+This just displays the number of Green Apples that the Danger Noodle hits.
+```void SCORE() {
+  erase();                                                      // This takes the score, and displays it.
+  matrix.setCursor(1,0);
+  matrix.setTextSize(1);
+  matrix.setTextColor(matrix.Color333(255, 0 , 0));
+  matrix.print('S');
+  matrix.setTextColor(matrix.Color333(255, 0 , 0));
+  matrix.print('C');
+  matrix.setTextColor(matrix.Color333(255, 0 , 0));
+  matrix.print('O');
+  matrix.setTextColor(matrix.Color333(255, 0 , 0));
+  matrix.print('R');
+  matrix.setTextColor(matrix.Color333(255, 0 , 0));
+  matrix.print('E');
+  matrix.setCursor(13,9);
+  matrix.setTextSize(1);
+  matrix.setTextColor(matrix.Color333(255, 0 , 0));
+  matrix.print(count);
+  delay(2000);
+}
+````
+
 
 ### Flow Diagram for Danger Noole™
 ![Flow Diagram](https://github.com/parthbarca08/ECE_387_MIDTERM/blob/master/Flow_diagram.JPG?raw=true)
