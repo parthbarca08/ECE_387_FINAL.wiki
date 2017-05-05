@@ -19,3 +19,6 @@ The Sparkfun MPU-9250 IMU Breakout features the latest 9-axis MEMS sensor from I
 
 ### 16x32 RGB LED MATRIX
 ![](http://www.robotics4geeks.com/2350-large_default/medium-16x32-rgb-led-matrix-panel.jpg)
+
+This is an RGB LED Matrix panel that has various features and is capable of displaying a multitude of different characters and objects. These panels require 12 digital pins (6 bit data, 6 bit control) and a good 5V supply, up to 2A per panel. 
+The wiring diagrams and set up can be found at adafruit's website: [Matrix Set-up](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/)
