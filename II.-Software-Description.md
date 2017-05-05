@@ -63,6 +63,35 @@ This just displays the number of Green Apples that the Danger Noodle hits.
 }
 ````
 
+### Game Over:
+This displays the Game Over screen, calls the SCORE() method and erases the screen.
+```void youdied() {
+  SCORE();                                               // This is the death screen.
+  erase();
+  
+  matrix.setCursor(5,0);
+  matrix.setTextSize(1);
+  matrix.setTextColor(matrix.Color333(255, 0 , 0));
+  matrix.print('G');
+  matrix.setTextColor(matrix.Color333(255, 0 , 0));
+  matrix.print('A');
+  matrix.setTextColor(matrix.Color333(255, 0 , 0));
+  matrix.print('M');
+  matrix.setTextColor(matrix.Color333(255, 0 , 0));
+  matrix.print('E');
+   
+  matrix.setCursor(5,9);
+  matrix.setTextColor(matrix.Color333(255, 0 , 0));
+  matrix.print('O');
+  matrix.setTextColor(matrix.Color333(255, 0 , 0));
+  matrix.print('V');
+  matrix.setTextColor(matrix.Color333(255, 0 , 0));
+  matrix.print('E');
+  matrix.setTextColor(matrix.Color333(255, 0 , 0));
+  matrix.print('R');
+  delay(2000);
+}
+````
 
 ### Flow Diagram for Danger Noole™
 ![Flow Diagram](https://github.com/parthbarca08/ECE_387_MIDTERM/blob/master/Flow_diagram.JPG?raw=true)
