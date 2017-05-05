@@ -18,3 +18,4 @@ The Sparkfun MPU-9250 IMU Breakout features the latest 9-axis MEMS sensor from I
 
 
 ### 16x32 RGB LED MATRIX
+![](http://www.robotics4geeks.com/2350-large_default/medium-16x32-rgb-led-matrix-panel.jpg)
