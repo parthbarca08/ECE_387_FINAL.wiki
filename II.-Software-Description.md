@@ -5,6 +5,61 @@
 ![Flow Diagram](https://github.com/parthbarca08/ECE_387_MIDTERM/blob/master/Capture.JPG?raw=true)
 The flow diagram shows my thinking about how i was going to go about programming Danger Noodle™. So the initial state is always going to be the 'system reset' state. This makes sure that the game starts with the initial values, it is a software reset of the Arduino. Next it will draw both the apple and the danger apple's and the Danger Noodle™ on the screen in the initialized positions. The danger apples however will be constantly moving in a random pattern in their defined bounds. Next, I detect if the snake has changed its direction, i need not check if the snake has moved but rather see if the snake has changed its initial direction. Following the directional check, I see if the snake has either collided with itself or any of the 4 danger apple's. If so it goes to the system reset state and re-initializes the game and the flow chart continues again. However, if there is not a collision detected it checks to see if the Danger Noodle™ had hit an apple. If it has hit an apple the the Danger Noodle™ length increases by one unit and continues the loop from the directional check state. 
 
+### Accelerometer
+#### Directional Movement
+
+A major problem in my earlier versions of Danger Noodle™ was that the readings from the accelerometer were so sensitive that the Danger Noodle™ would sometimes just end up doubling back on itself. This however was corrected by putting a check into the part of the code that deals with directionality and uses checks to see if its counterpart is being called when heading in a specific direction. Also, The code allows the Danger Noodle™ to wrap around the LED Matrix in effortless fashion. The reason behind not putting any boundaries was totally up to my interpretation of the game, and the reason one would put boundaries to not accommodate for wrapping is to increase difficulty. I however elected to use Danger Apples™ to create the same amount of difficulty but in a new way.
+```void newDirection() {
+  if (myIMU.ay <= myIMU.ax && myIMU.ay <= (-1 * threshold)) { // This allows the Snake to travel in the downward direction.
+    if (dir != up){
+      dir = down;
+      Serial.println("normal:"); 
+    }
+    Serial.println("double back:"); 
+  } else if (myIMU.ay >= myIMU.ax && myIMU.ay >= threshold) {
+    if (dir != down){
+      dir = up;
+      Serial.println("normal:"); 
+    }
+    Serial.println("double back:"); 
+  } else if (myIMU.ax >= myIMU.ay && myIMU.ax >= threshold) {
+    if (dir != right){
+      dir = left;
+      Serial.println("normal:"); 
+    }
+    Serial.print("double back:"); 
+  } else if (myIMU.ax <= myIMU.ay && myIMU.ax <= (-1 * threshold)) {
+    if (dir != left){
+      dir = right;
+      Serial.println("normal:"); 
+    }
+    Serial.println("double back:"); 
+  }
+  
+  if (dir == down) { // DOWN
+    newCoord[1] -= 1;
+    if(newCoord[1] < 0){
+      newCoord[1] = 15;
+    }
+  } else if (dir == up) { // UP
+    newCoord[1] += 1;
+    if(newCoord[1] > 15){
+      newCoord[1] = 0;
+    }
+  } else if (dir == left) { //LEFT
+    newCoord[0] -= 1;
+    if(newCoord[0] < 0){
+      newCoord[0] = 31; 
+    }
+  } else if (dir == right) { // RIGHT
+    newCoord[0] += 1;
+    if(newCoord[0] > 31){
+      newCoord[0] = 0;
+    }
+  }
+}
+````
+
 ### RGB LED MATRIX
 #### Scroll Text:
  This is code for being able to scroll on the RGB LED matrix. It utilizes pointers to refer to the character arrays, so that they can then be scrolled across the LED Matrix.
