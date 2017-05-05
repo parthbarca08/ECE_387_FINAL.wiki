@@ -1,6 +1,12 @@
 # Software Discription
 
-### Scroll Text:
+
+## Flow Diagram for Danger Noodle™
+![Flow Diagram](https://github.com/parthbarca08/ECE_387_MIDTERM/blob/master/Capture.JPG?raw=true)
+The flow diagram shows my thinking about how i was going to go about programming Danger Noodle™. So the initial state is always going to be the 'system reset' state. This makes sure that the game starts with the initial values, it is a software reset of the Arduino. Next it will draw both the apple and the danger apple's and the Danger Noodle™ on the screen in the initialized positions. The danger apples however will be constantly moving in a random pattern in their defined bounds. Next, I detect if the snake has changed its direction, i need not check if the snake has moved but rather see if the snake has changed its initial direction. Following the directional check, I see if the snake has either collided with itself or any of the 4 danger apple's. If so it goes to the system reset state and re-initializes the game and the flow chart continues again. However, if there is not a collision detected it checks to see if the Danger Noodle™ had hit an apple. If it has hit an apple the the Danger Noodle™ length increases by one unit and continues the loop from the directional check state. 
+
+### RGB LED MATRIX
+#### Scroll Text:
  This is code for being able to scroll on the RGB LED matrix. It utilizes pointers to refer to the character arrays, so that they can then be scrolled across the LED Matrix.
 ```#define F2(progmem_ptr) (const __FlashStringHelper *)progmem_ptr
 const char str[] PROGMEM = "DANGER NOODLE!! Place Controller On Table!";
@@ -12,7 +18,7 @@ const char str_1[] PROGMEM = "DANGER NOODLE!! GAME OVER!!";
 int    textX_1 = matrix.width();
 ````
 
-### Danger/Reset Snek
+#### Danger/Reset Snek
 So, this is just uses the above to create a scroll text. A major flaw for these methods [DANGER() & resetSnek()] was the fact that it would never break out of the while loop.. Thus i had to create a timer and manually time how long each message would take to traverse the screen and to allow it to break out of the loop. 
 ```void DANGER () {
   erase();                                                                // This is Scroll test for the reset screens
@@ -48,14 +54,14 @@ This method just "draws" the colors of the snake as well as updated the length o
 }
 ````
 
-### Draw Apple:
+#### Draw Apple:
 This method just draws the stationary Green Apple.
 ```void drawApple() {
   matrix.drawPixel(applePos[0], applePos[1], matrix.Color333(0,7,0));            // draws the apple at the generated position
 }
 ````
 
-### Draw Danger Apples:
+#### Draw Danger Apples:
 This method draws the random danger apples whixh are represented as 4 random colors on the screen.
 ```void drawDanger() {                                                              // draws the Danger Apples at the generated positions
   matrix.drawPixel(dangerPos_1[0], dangerPos_1[1], matrix.Color333(random(0,255) ,random(0,255) ,random(0,255)));
@@ -65,7 +71,7 @@ This method draws the random danger apples whixh are represented as 4 random col
 }
 ````
 
-### Draw Score:
+#### Draw Score:
 This just displays the number of Green Apples that the Danger Noodle hits.
 ```void SCORE() {
   erase();                                                      // This takes the score, and displays it.
@@ -89,7 +95,7 @@ This just displays the number of Green Apples that the Danger Noodle hits.
 }
 ````
 
-### Game Over:
+#### Game Over:
 This displays the Game Over screen, calls the SCORE() method and erases the screen.
 ```void youdied() {
   SCORE();                                               // This is the death screen.
@@ -120,6 +126,3 @@ This displays the Game Over screen, calls the SCORE() method and erases the scre
 ````
 
 
-
-### Flow Diagram for Danger Noole™
-![Flow Diagram](https://github.com/parthbarca08/ECE_387_MIDTERM/blob/master/Capture.JPG?raw=true)
