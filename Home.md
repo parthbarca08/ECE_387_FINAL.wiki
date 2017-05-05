@@ -6,7 +6,8 @@ Danger Noodle is a game that is so Similar to the Snake Game it might as well be
 2. What is the Purpose of Creating Danger Noodle?
 
 
-(VIDEO)
+[![IMAGE ALT TEXT HERE](http://www.ox-fordfarm.com/wp-content/uploads/2017/02/video_1.png](https://www.youtube.com/watch?v=ZWiPcc1hpxo&t=5s)
+
 
 ### What is Danger Noodle 
 Danger Noodle, a seriously venomous snake,  is like the common game of snake in which a player maneuvers a line which grows in length, with the line itself being the primary obstacle. This game is a fun pastime that allows you to get you competitive side a good quench in being able to always try to better the length of your Noodle.
