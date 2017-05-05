@@ -12,6 +12,32 @@ const char str_1[] PROGMEM = "DANGER NOODLE!! GAME OVER!!";
 int    textX_1 = matrix.width();
 ````
 
+### Danger/Reset Snek
+So, this is just uses the above to create a scroll text. A major flaw for these methods [DANGER() & resetSnek()] was the fact that it would never break out of the while loop.. Thus i had to create a timer and manually time how long each message would take to traverse the screen and to allow it to break out of the loop. 
+```void DANGER () {
+  erase();                                                                // This is Scroll test for the reset screens
+  int flag = 1;
+  float start_time = millis();
+  float buffer_time = 5000;
+  while(flag){
+  erase();
+  matrix.setTextColor(matrix.ColorHSV(hue, 255, 255, true));
+  matrix.setCursor(textX, 1);
+  matrix.print(F2(str_1));
+  
+  if((--textX) < textMin) textX = matrix.width();
+  hue+= 7;
+  if(hue >= 1536) hue -= 1536;
+  
+  if(millis()>start_time+buffer_time){
+     flag = 0; 
+  }
+  
+  matrix.swapBuffers(true);
+  delay(10);
+  }
+}
+````
 ### Draw Apple:
 This method just "draws" the colors of the snake as well as updated the length of the snake.
 ```void drawSnake() {
@@ -92,6 +118,8 @@ This displays the Game Over screen, calls the SCORE() method and erases the scre
   delay(2000);
 }
 ````
+
+
 
 ### Flow Diagram for Danger Noole™
 ![Flow Diagram](https://github.com/parthbarca08/ECE_387_MIDTERM/blob/master/Capture.JPG?raw=true)
