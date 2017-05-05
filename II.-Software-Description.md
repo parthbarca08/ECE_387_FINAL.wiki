@@ -22,6 +22,23 @@ This method just "draws" the colors of the snake as well as updated the length o
 }
 ````
 
+### Draw Apple:
+This method just draws the stationary Green Apple.
+```void drawApple() {
+  matrix.drawPixel(applePos[0], applePos[1], matrix.Color333(0,7,0));            // draws the apple at the generated position
+}
+````
+
+### Draw Danger Apples:
+This method draws the random danger apples whixh are represented as 4 random colors on the screen.
+```void drawDanger() {                                                              // draws the Danger Apples at the generated positions
+  matrix.drawPixel(dangerPos_1[0], dangerPos_1[1], matrix.Color333(random(0,255) ,random(0,255) ,random(0,255)));
+  matrix.drawPixel(dangerPos_2[0], dangerPos_2[1], matrix.Color333(random(0,255) ,random(0,255) ,random(0,255)));
+  matrix.drawPixel(dangerPos_3[0], dangerPos_3[1], matrix.Color333(random(0,255) ,random(0,255) ,random(0,255)));
+  matrix.drawPixel(dangerPos_4[0], dangerPos_4[1], matrix.Color333(random(0,255) ,random(0,255) ,random(0,255)));
+}
+````
+
 
 ### Flow Diagram for Danger Noole™
 ![Flow Diagram](https://github.com/parthbarca08/ECE_387_MIDTERM/blob/master/Flow_diagram.JPG?raw=true)
