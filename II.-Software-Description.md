@@ -59,7 +59,29 @@ A major problem in my earlier versions of Danger Noodle™ was that the readin
   }
 }
 ````
+### LOGIC
+#### Placement
 
+The below does a lot of checks to see if there will be a collision for a Danger Apple™. 
+```void placeDanger() {
+  bool done = false;
+  while(done == false) {
+    int deathX = random(0,31);
+    int deathY = random(0,15);
+  if(!(snakeCheck(deathX,deathY))) { // this checks if the Danger Apple will be placed in the position of the snake.. 
+    dangerPos_1[0] = deathX;
+    dangerPos_1[1] = deathY;
+    done = true;
+    }
+   else if (!(snakeCheck(deathX,deathY))) {
+    dangerPos_2[0] = deathX;
+    dangerPos_2[1] = deathY;
+    done = true;
+    }
+    .
+    .
+    .
+````
 ### RGB LED MATRIX
 #### Scroll Text:
  This is code for being able to scroll on the RGB LED matrix. It utilizes pointers to refer to the character arrays, so that they can then be scrolled across the LED Matrix.
