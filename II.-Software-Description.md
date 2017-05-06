@@ -82,6 +82,39 @@ The below does a lot of checks to see if there will be a collision for a Danger 
     .
     .
 ````
+#### Movement/Game Mechanics
+In this code there is the mechanics to add length to the Danger Noodle™, and also to continue to move in direction.
+```void moveSnake() {
+  if (snakeCheck(positionX, positionY ) == true) { // This checks to see if the movement of the snake is hitting itself,
+   youdied();                                          // if so, then it prompts the Game Over Screens, and does a system rst.
+   resetSnek();
+   reset();
+   }
+  else if (appleHit() == true) {                      // This increases the length of the snake if an apple is hit,
+   noodleX[len] = positionX;                       // also places a new apple on the screen.
+   noodleY[len] = positionY;
+   len = len + 1;
+   count = count + 1;
+   placeApple();
+  }
+  else if (dangerHit() == true) {                    // This detects if the snake hits a Danger Apple, and prompts the reset screens
+   noodleX[len] = positionX;
+   noodleY[len] = positionY;                      // also prompts the score
+   resetSnek();
+   delay(2000);
+   SCORE();
+   reset();
+  }
+  else{
+      for(int i = 0; i < len; i++) {                // if nothing is hit, the snake is just going to keep moving.
+      noodleX[i] = snake[i+1][0];
+      noodleY[i] = snake[i+1][1];
+    }
+      noodleX[len-1] = positionX;
+      noodleY[len-1] = positionY;
+  }
+}  
+````
 ### RGB LED MATRIX
 #### Scroll Text:
  This is code for being able to scroll on the RGB LED matrix. It utilizes pointers to refer to the character arrays, so that they can then be scrolled across the LED Matrix.
