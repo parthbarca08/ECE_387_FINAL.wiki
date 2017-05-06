@@ -119,13 +119,13 @@ In this code there is the mechanics to add length to the Danger Noodle™, and a
 #### Scroll Text:
  This is code for being able to scroll on the RGB LED matrix. It utilizes pointers to refer to the character arrays, so that they can then be scrolled across the LED Matrix.
 ```#define F2(progmem_ptr) (const __FlashStringHelper *)progmem_ptr
-const char str[] PROGMEM = "DANGER NOODLE!! Place Controller On Table!";
+const char str_1[] PROGMEM = "DANGER NOODLE!! Place Controller On Table!";
 int    textX = matrix.width(),
        textMin = sizeof(str) * -12,
        hue = 0;
-#define F2(progmem_ptr) (const __FlashStringHelper *)progmem_ptr
-const char str_1[] PROGMEM = "DANGER NOODLE!! GAME OVER!!";
-int    textX_1 = matrix.width();
+    .
+    .
+    .
 ````
 
 #### Danger/Reset Snek
@@ -140,7 +140,7 @@ So, this is just uses the above to create a scroll text. A major flaw for these 
   matrix.setTextColor(matrix.ColorHSV(hue, 255, 255, true));
   matrix.setCursor(textX, 1);
   matrix.print(F2(str_1));
-  
+
   if((--textX) < textMin) textX = matrix.width();
   hue+= 7;
   if(hue >= 1536) hue -= 1536;
@@ -175,9 +175,9 @@ This method just draws the stationary Green Apple.
 This method draws the random danger apples whixh are represented as 4 random colors on the screen.
 ```void drawDanger() {                                                              // draws the Danger Apples at the generated positions
   matrix.drawPixel(dangerPos_1[0], dangerPos_1[1], matrix.Color333(random(0,255) ,random(0,255) ,random(0,255)));
-  matrix.drawPixel(dangerPos_2[0], dangerPos_2[1], matrix.Color333(random(0,255) ,random(0,255) ,random(0,255)));
-  matrix.drawPixel(dangerPos_3[0], dangerPos_3[1], matrix.Color333(random(0,255) ,random(0,255) ,random(0,255)));
-  matrix.drawPixel(dangerPos_4[0], dangerPos_4[1], matrix.Color333(random(0,255) ,random(0,255) ,random(0,255)));
+    .
+    .
+    .
 }
 ````
 
@@ -191,12 +191,9 @@ This just displays the number of Green Apples that the Danger Noodle hits.
   matrix.print('S');
   matrix.setTextColor(matrix.Color333(255, 0 , 0));
   matrix.print('C');
-  matrix.setTextColor(matrix.Color333(255, 0 , 0));
-  matrix.print('O');
-  matrix.setTextColor(matrix.Color333(255, 0 , 0));
-  matrix.print('R');
-  matrix.setTextColor(matrix.Color333(255, 0 , 0));
-  matrix.print('E');
+    .
+    .
+    .
   matrix.setCursor(13,9);
   matrix.setTextSize(1);
   matrix.setTextColor(matrix.Color333(255, 0 , 0));
@@ -217,20 +214,18 @@ This displays the Game Over screen, calls the SCORE() method and erases the scre
   matrix.print('G');
   matrix.setTextColor(matrix.Color333(255, 0 , 0));
   matrix.print('A');
-  matrix.setTextColor(matrix.Color333(255, 0 , 0));
-  matrix.print('M');
-  matrix.setTextColor(matrix.Color333(255, 0 , 0));
-  matrix.print('E');
+    .
+    .
+    .
    
   matrix.setCursor(5,9);
   matrix.setTextColor(matrix.Color333(255, 0 , 0));
   matrix.print('O');
   matrix.setTextColor(matrix.Color333(255, 0 , 0));
   matrix.print('V');
-  matrix.setTextColor(matrix.Color333(255, 0 , 0));
-  matrix.print('E');
-  matrix.setTextColor(matrix.Color333(255, 0 , 0));
-  matrix.print('R');
+    .
+    .
+    .
   delay(2000);
 }
 ````
