@@ -6,6 +6,8 @@ Danger Noodle is a game that is so Similar to the Snake Game it might as well be
 2. What is the Purpose of Creating Danger Noodle?
 
 (Click the image below to view video demo of project)
+[![IMAGE ALT TEXT HERE](https://img.youtube.com/vi/YOUTUBE_VIDEO_ID_HERE/0.jpg)](https://www.youtube.com/watch?v=ZWiPcc1hpxo&t=1s)
+
 [![IMAGE ALT TEXT HERE](https://github.com/parthbarca08/ECE_387_MIDTERM/blob/master/video.JPG?raw=true)]
 
 (https://www.youtube.com/watch?v=ZWiPcc1hpxo&t=1s)
