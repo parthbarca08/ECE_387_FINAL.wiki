@@ -62,7 +62,7 @@ A major problem in my earlier versions of Danger Noodle™ was that the readin
 ### LOGIC
 #### Placement
 
-The below does a lot of checks to see if there will be a collision for a Danger Apple™. 
+The below does a lot of checks to see if there will be a collision for a Danger Apple™. So essentially what the program is doing is that it is doing conditional checks with the known to be 'true' value and then in the case that it is not 'true' it will iterate through the while loop to see if the Danger Noodle™ is at the random Danger Apple™ position. This method also uses the snakeCheck() method, which analyzes the X and Y coordinates of the whole body of the Danger Noodle™ to see if there is a danger apple that will be placed on the Danger Noodle™.
 ```void placeDanger() {
   bool done = false;
   while(done == false) {
@@ -84,6 +84,7 @@ The below does a lot of checks to see if there will be a collision for a Danger 
 ````
 #### Movement/Game Mechanics
 In this code there is the mechanics to add length to the Danger Noodle™, and also to continue to move in direction.
+So, for the first part of the code, there is a check to see if the snake hits itself. Next it checks if there is a Apple that is hit, if so it increases the length of the Danger Noodle™ by 1. It also checks to see if there a collision of a Danger Noodle™, if so then it resets the game. The purpose of the Danger Apples™ is to act as a difficulty element to the game. If none of the following happen, the Danger Noodle™ carries on as it does.
 ```void moveSnake() {
   if (snakeCheck(positionX, positionY ) == true) { // This checks to see if the movement of the snake is hitting itself,
    youdied();                                          // if so, then it prompts the Game Over Screens, and does a system rst.
@@ -155,24 +156,24 @@ So, this is just uses the above to create a scroll text. A major flaw for these 
 }
 ````
 ### Draw Apple:
-This method just "draws" the colors of the snake as well as updated the length of the snake.
+This method just "draws" the colors of the snake as well as updated the length of the snake. The head of the Danger Noodle™ is Red so it is easier to differentiate from the body, which is Blue.
 ```void drawSnake() {
   for (int i = 0; i < len; i++) {  // This is just adding color/drawing the snake.
-    matrix.drawPixel(snake[i][0], snake[i][1], matrix.Color333(0 , 255, 255));
-    matrix.drawPixel(snake[len-1][0], snake[len-1][1], matrix.Color333(255, 0, 0));
+    matrix.drawPixel(snake[i][0], snake[i][1], matrix.Color333(0 , 255, 255)); //blue
+    matrix.drawPixel(snake[len-1][0], snake[len-1][1], matrix.Color333(255, 0, 0)); /red
   } 
 }
 ````
 
 #### Draw Apple:
-This method just draws the stationary Green Apple.
+This method just draws the stationary Green Apple. Uses the Adafruit library...
 ```void drawApple() {
   matrix.drawPixel(applePos[0], applePos[1], matrix.Color333(0,7,0));            // draws the apple at the generated position
 }
 ````
 
 #### Draw Danger Apples:
-This method draws the random danger apples whixh are represented as 4 random colors on the screen.
+This method draws the random danger apples whixh are represented as 4 random colors on the screen. Also uses the Adafruit library...
 ```void drawDanger() {                                                              // draws the Danger Apples at the generated positions
   matrix.drawPixel(dangerPos_1[0], dangerPos_1[1], matrix.Color333(random(0,255) ,random(0,255) ,random(0,255)));
     .
@@ -182,7 +183,7 @@ This method draws the random danger apples whixh are represented as 4 random col
 ````
 
 #### Draw Score:
-This just displays the number of Green Apples that the Danger Noodle hits.
+This just displays the number of Green Apples that the Danger Noodle hits. Also uses the Adafruit library...
 ```void SCORE() {
   erase();                                                      // This takes the score, and displays it.
   matrix.setCursor(1,0);
@@ -203,7 +204,7 @@ This just displays the number of Green Apples that the Danger Noodle hits.
 ````
 
 #### Game Over:
-This displays the Game Over screen, calls the SCORE() method and erases the screen.
+This displays the Game Over screen, calls the SCORE() method and erases the screen. Also uses the Adafruit library...
 ```void youdied() {
   SCORE();                                               // This is the death screen.
   erase();
