@@ -9,7 +9,7 @@ The flow diagram shows my thinking about how i was going to go about programming
 #### Directional Movement
 
 A major problem in my earlier versions of Danger Noodle™ was that the readings from the accelerometer were so sensitive that the Danger Noodle™ would sometimes just end up doubling back on itself. This however was corrected by putting a check into the part of the code that deals with directionality and uses checks to see if its counterpart is being called when heading in a specific direction. Also, The code allows the Danger Noodle™ to wrap around the LED Matrix in effortless fashion. The reason behind not putting any boundaries was totally up to my interpretation of the game, and the reason one would put boundaries to not accommodate for wrapping is to increase difficulty. I however elected to use Danger Apples™ to create the same amount of difficulty but in a new way.
-```void newDirection() {
+````void newDirection() {
   if (myIMU.ay <= myIMU.ax && myIMU.ay <= (-1 * threshold)) { // This allows the Snake to travel in the downward direction.
     if (dir != up){
       dir = down;
