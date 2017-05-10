@@ -98,7 +98,7 @@ The following does exactly the same as placeDanger(), however the slight differe
   }
 } 
 ````
-#### Movement/Game Mechanics
+#### Game Mechanics/Movement
 In this code there is the mechanics to add length to the Danger Noodle™, and also to continue to moving in it current direction.
 So, for the first part of the code, there is a check to see if the snake hits itself. Next it checks if there is a Apple that is hit, if so it increases the length of the Danger Noodle™ by 1. It also checks to see if there a collision of a Danger Apple™, if so then it resets the game. The purpose of the Danger Apples™ is to act as a difficulty element to the game. If none of the following happen, the Danger Noodle™ carries on as it does.
 
