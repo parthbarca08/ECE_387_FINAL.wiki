@@ -10,12 +10,15 @@ There are 3 parts to this project.
 
 The Arduino Uno is one of Arduino's most standard microcontrollers. It is used by many for board prototyping. It uses the ATMega 328p as it's processor and it has 64Kb of memory. You can buy one at [Arduino's website](https://store.arduino.cc/usa/arduino-uno-rev3) for $24.95 + s&h.
 
+I used the Arduino Uno, due to its versatility and ease of use, also because i already owned one. Being familiar with the Uno, I was able to debug the system more easily than i could if i was using a microcontroller I was not comfortable using.   
+
 ### IMU BREAKOUT - MPU-9250
 ![](https://cdn.sparkfun.com//assets/parts/1/1/3/0/6/13762-01a.jpg)
 
 The Sparkfun MPU-9250 IMU Breakout features the latest 9-axis MEMS sensor from InvenSense. This chip contains a 3-axis gyroscope as well as a 3-axis accelerometer (which is what I utilized in my project), as well as a 3-axis magnetometer. 
 You can buy on at [SparkFun's website](https://www.sparkfun.com/products/13762) for $14.95 + s&h.
 
+I used the Sparkfun MPU-9250 because it was a well advertised product and it met my needs. In hindsight I would have bought the same IMU(inertial mass unit), however I would have bought it from a different source to potentially reduce the cost. Overall this chip was trouble free and i was able to learn a lot of exciting new things about how i can integrate this with other projects in the future!
 
 ### 16x32 RGB LED MATRIX
 ![](http://www.robotics4geeks.com/2350-large_default/medium-16x32-rgb-led-matrix-panel.jpg)
