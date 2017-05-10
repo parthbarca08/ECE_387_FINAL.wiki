@@ -60,6 +60,7 @@ A major problem in my earlier versions of Danger Noodle™ was that the readin
 }
 ````
 ### LOGIC
+#### Place Danger
 The below does a lot of checks to see if there will be a collision for a Danger Apple™. So essentially what the program is doing is that it is doing conditional checks with the known to be 'true' value and then in the case that it is not 'true' it will iterate through the while loop to see if the Danger Noodle™ is at the random Danger Apple™ position. This method goes though each iteration to see if there will indeed be a place the position of the Noodle in reference to where the Danger Apple™ will be placed, and avoids placing on top of the snake.
 ```void placeDanger(void) { // same concept as placeApple(), 
     boolean check;
@@ -76,9 +77,26 @@ The below does a lot of checks to see if there will be a collision for a Danger 
     .
     .
 ````
+#### Place Food
+The following does exactly the same as placeDanger(), however the slight difference is that the Danger Apples™ are constantly moving.
+```void placeFood(void) { 
+    boolean check;
+      while(check == 0) {
+        int newX = random(1,31);
+        int newY = random(1,15);
+      for (int i = 0; i < len; i++) {
+       if (positionX != noodleX[i] && positionY != noodleY[i]) { // this check if the apple will be placed in the position of the snake
+        applePosX = newX;
+        applePosY = newY;
+        check = 1; // indicates wheather loop is done
+      }
+    }  
+  }
+} 
+````
 #### Movement/Game Mechanics
-In this code there is the mechanics to add length to the Danger Noodle™, and also to continue to move in direction.
-So, for the first part of the code, there is a check to see if the snake hits itself. Next it checks if there is a Apple that is hit, if so it increases the length of the Danger Noodle™ by 1. It also checks to see if there a collision of a Danger Noodle™, if so then it resets the game. The purpose of the Danger Apples™ is to act as a difficulty element to the game. If none of the following happen, the Danger Noodle™ carries on as it does.
+In this code there is the mechanics to add length to the Danger Noodle™, and also to continue to moving in it current direction.
+So, for the first part of the code, there is a check to see if the snake hits itself. Next it checks if there is a Apple that is hit, if so it increases the length of the Danger Noodle™ by 1. It also checks to see if there a collision of a Danger Apple™, if so then it resets the game. The purpose of the Danger Apples™ is to act as a difficulty element to the game. If none of the following happen, the Danger Noodle™ carries on as it does.
 ```void moveCheck(void) {
    for (int i = 0; i < len; i++) {
   if (positionX == noodleX[i] && positionY == noodleY[i]) { // This checks to see if the movement of the snake is hitting itself,
