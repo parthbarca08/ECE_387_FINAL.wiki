@@ -60,24 +60,18 @@ A major problem in my earlier versions of Danger Noodle™ was that the readin
 }
 ````
 ### LOGIC
-#### Placement
-
-The below does a lot of checks to see if there will be a collision for a Danger Apple™. So essentially what the program is doing is that it is doing conditional checks with the known to be 'true' value and then in the case that it is not 'true' it will iterate through the while loop to see if the Danger Noodle™ is at the random Danger Apple™ position. This method also uses the snakeCheck() method, which analyzes the X and Y coordinates of the whole body of the Danger Noodle™ to see if there is a danger apple that will be placed on the Danger Noodle™.
-```void placeDanger() {
-  bool done = false;
-  while(done == false) {
+The below does a lot of checks to see if there will be a collision for a Danger Apple™. So essentially what the program is doing is that it is doing conditional checks with the known to be 'true' value and then in the case that it is not 'true' it will iterate through the while loop to see if the Danger Noodle™ is at the random Danger Apple™ position. This method goes though each iteration to see if there will indeed be a place the position of the Noodle in reference to where the Danger Apple™ will be placed, and avoids placing on top of the snake.
+```void placeDanger(void) { // same concept as placeApple(), 
+    boolean check;
+  while(check == 0) {
     int deathX = random(0,31);
     int deathY = random(0,15);
-  if(!(snakeCheck(deathX,deathY))) { // this checks if the Danger Apple will be placed in the position of the snake.. 
-    dangerPos_1[0] = deathX;
-    dangerPos_1[1] = deathY;
-    done = true;
-    }
-   else if (!(snakeCheck(deathX,deathY))) {
-    dangerPos_2[0] = deathX;
-    dangerPos_2[1] = deathY;
-    done = true;
-    }
+  for (int i = 0; i < len; i++) {
+    if(positionX != noodleX[i] && positionY != noodleY[i]) { // this checks if the Danger Apple will be placed in the position of the snake.. 
+      dangerPos_1[0] = deathX;
+      dangerPos_1[1] = deathY;
+      check = 1;
+      }
     .
     .
     .
@@ -85,36 +79,38 @@ The below does a lot of checks to see if there will be a collision for a Danger 
 #### Movement/Game Mechanics
 In this code there is the mechanics to add length to the Danger Noodle™, and also to continue to move in direction.
 So, for the first part of the code, there is a check to see if the snake hits itself. Next it checks if there is a Apple that is hit, if so it increases the length of the Danger Noodle™ by 1. It also checks to see if there a collision of a Danger Noodle™, if so then it resets the game. The purpose of the Danger Apples™ is to act as a difficulty element to the game. If none of the following happen, the Danger Noodle™ carries on as it does.
-```void moveSnake() {
-  if (snakeCheck(positionX, positionY ) == true) { // This checks to see if the movement of the snake is hitting itself,
-   youdied();                                          // if so, then it prompts the Game Over Screens, and does a system rst.
+```void moveCheck(void) {
+   for (int i = 0; i < len; i++) {
+  if (positionX == noodleX[i] && positionY == noodleY[i]) { // This checks to see if the movement of the snake is hitting itself,
+   death();                                          // if so, then it prompts the Game Over Screens, and does a system rst.
    resetSnek();
    reset();
    }
-  else if (appleHit() == true) {                      // This increases the length of the snake if an apple is hit,
+  else if (positionX == applePosX && positionY == applePosY) {                      // This increases the length of the snake if an apple is hit,
    noodleX[len] = positionX;                       // also places a new apple on the screen.
    noodleY[len] = positionY;
    len = len + 1;
    count = count + 1;
-   placeApple();
+   placeFood();
   }
-  else if (dangerHit() == true) {                    // This detects if the snake hits a Danger Apple, and prompts the reset screens
+  else if (positionX == dangerPos_1[0] && positionY == dangerPos_1[1]) {                    // This detects if the snake hits a Danger Apple, and prompts the reset screens
    noodleX[len] = positionX;
-   noodleY[len] = positionY;                      // also prompts the score
+   noodleY[len] = positionY;                    
    resetSnek();
    delay(2000);
-   SCORE();
+   SCORE();                                        // also prompts the score
    reset();
-  }
-  else{
+     .
+     . 
+     .
+ else{
       for(int i = 0; i < len; i++) {                // if nothing is hit, the snake is just going to keep moving.
       noodleX[i] = snake[i+1][0];
       noodleY[i] = snake[i+1][1];
-    }
+      }
       noodleX[len-1] = positionX;
       noodleY[len-1] = positionY;
   }
-}  
 ````
 ### RGB LED MATRIX
 #### Scroll Text:
