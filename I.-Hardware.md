@@ -25,3 +25,5 @@ I used the Sparkfun MPU-9250 because it was a well advertised product and it met
 
 This is an RGB LED Matrix panel that has various features and is capable of displaying a multitude of different characters and objects. These panels require 12 digital pins (6 bit data, 6 bit control) and a good 5V supply, up to 2A per panel. 
 The wiring diagrams and set up can be found at adafruit's website: [Matrix Set-up](https://learn.adafruit.com/32x16-32x32-rgb-led-matrix/) , also you can purchase one at [Adafruit's website](https://www.adafruit.com/product/420) for $24.95 + s&h.
+
+The reason behind using the adafruit RGB LED MATRIX was because it looks cool. I could have gone with using a small single color matrix for my purposes, however I choose to venture out and utilize a Multi-color matrix! This Matrix is a beast! The set up was long and somewhat confusing, and the sample code that they provide to start you with does not even work, however if you know what you are doing it is a great investment and will guarantee to make your project look its best! 
