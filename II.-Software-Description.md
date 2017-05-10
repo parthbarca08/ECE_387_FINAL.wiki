@@ -65,7 +65,7 @@ void newDirection() {
 The below does a lot of checks to see if there will be a collision for a Danger Apple™. So essentially what the program is doing is that it is doing conditional checks with the known to be 'true' value and then in the case that it is not 'true' it will iterate through the while loop to see if the Danger Noodle™ is at the random Danger Apple™ position. This method goes though each iteration to see if there will indeed be a place the position of the Noodle in reference to where the Danger Apple™ will be placed, and avoids placing on top of the snake.
 
 ```
-void placeDanger(void) { // same concept as placeApple(), 
+void placeDanger(void) { // same concept as placeFood(), 
     boolean check;
   while(check == 0) {
     int deathX = random(0,31);
@@ -83,7 +83,8 @@ void placeDanger(void) { // same concept as placeApple(),
 #### Place Food
 The following does exactly the same as placeDanger(), however the slight difference is that the Danger Apples™ are constantly moving.
 
-```void placeFood(void) { 
+```
+void placeFood(void) { 
     boolean check;
       while(check == 0) {
         int newX = random(1,31);
