@@ -191,7 +191,8 @@ void drawSnake() {
 
 #### Draw Apple:
 This method just draws the stationary Green Apple. Uses the Adafruit library...
-```void drawApple() {
+```
+void drawApple() {
   matrix.drawPixel(applePos[0], applePos[1], matrix.Color333(0,7,0));            // draws the apple at the generated position
 }
 ````
